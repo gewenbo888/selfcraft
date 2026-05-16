@@ -669,15 +669,19 @@
     display: grid; gap: 10px;
   }
   .tool-card .protocol li{
-    display: grid; grid-template-columns: 22px 1fr; gap: 12px;
+    position: relative;
+    padding-left: 32px;
     font-size: 15px; color: var(--ink-soft);
-    align-items: baseline;
+    line-height: 1.65;
   }
   .tool-card .protocol li::before{
     content: counter(toolc);
     counter-increment: toolc;
     font-family: var(--serif); font-style: italic;
     color: var(--gold); font-size: 18px;
+    position: absolute;
+    left: 0; top: 0;
+    width: 22px;
   }
   .tool-card .protocol{ counter-reset: toolc }
 

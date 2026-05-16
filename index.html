@@ -824,8 +824,7 @@
   }
   footer a{ color: var(--ink-soft) }
 
-  /* Lang switching mechanism: show one set, hide the other */
-  .en, .zh{ display: contents }
+  /* Lang switching: hide whichever language is not active. Native block/inline display preserved. */
   html[data-lang="en"] .zh{ display: none !important }
   html[data-lang="zh"] .en{ display: none !important }
 
@@ -1920,6 +1919,9 @@
 <script>
 (function(){
 
+  // === SHARED STATE (declared first to avoid temporal dead zone) ===========
+  let activeStage = 1;
+
   // === LANGUAGE TOGGLE =====================================================
   const html = document.documentElement;
   const toggle = document.getElementById('langToggle');
@@ -1929,8 +1931,9 @@
     html.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
     toggle.textContent = lang === 'zh' ? 'EN' : '中文';
     localStorage.setItem('selfcraft-lang', lang);
-    renderLoopDetail(activeStage);
+    if (loopDataReady) renderLoopDetail(activeStage);
   }
+  let loopDataReady = false;
   toggle.addEventListener('click', () => {
     const cur = html.getAttribute('data-lang') || 'en';
     setLang(cur === 'en' ? 'zh' : 'en');
@@ -2010,8 +2013,6 @@
     }
   };
 
-  let activeStage = 1;
-
   function renderLoopDetail(stage){
     const lang = html.getAttribute('data-lang') || 'en';
     const d = LOOP_DATA[stage][lang];
@@ -2052,6 +2053,7 @@
 
   document.querySelector('.loop-svg-wrap').addEventListener('mouseenter', () => clearInterval(cycleTimer));
 
+  loopDataReady = true;
   renderLoopDetail(1);
 
   // === REVEAL ON SCROLL ====================================================
